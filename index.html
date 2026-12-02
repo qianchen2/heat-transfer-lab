@@ -372,7 +372,7 @@ const SIM = (() => {
   const DEW = 8;          // entrance air is damp from wet boots: below this the glass collects droplets
   const FALL = 1.3;       // seconds for water to fall from the faucet to the bottom of the sink
   const MUG_T = [60, 75, 90], MUG_RUN = 600;     // (the hot chocolate's starting temperatures, °C; the mug's run: 10 minutes)
-  const CH_N = 8, SINK_L = 1.5, TAP_T = [15, 8, 30, 50];     // (CH_N: strips in a chain; the plugged sink holds 1.5 litres; tap water: off, cold, warm, hot)
+  const CH_N = 8, SINK_L = 1.5, TAP_T = [15, 30, 45, 60];     // (CH_N: strips in a chain; the plugged sink holds 1.5 litres; tap water: off, warm, hot, very hot (60 °C, the top setting of a home water heater))
   const C_ROOM = 5e5;     // a room's air plus the surface layer of its walls and furniture (J/K)
   const UA = { kitchen: 15, living: 25, entrance: 20, bathroom: 12, sunroom: 40, bedroom: 15 };   // heat loss to the outside through walls, windows and leaks (W/K)
   const START = { kitchen: 20, living: 20, entrance: 18, bathroom: 19, sunroom: 21, bedroom: 19, attic: 15 };
@@ -826,7 +826,7 @@ const I18N = {
   showerTitle: "Shower",
   lampTitle: "Heat lamp",
   faucetTitle: "Faucet",
-  faucetLv: ["Off", "Cold", "Warm", "Hot"],
+  faucetLv: ["Off", "Warm", "Hot", "Very hot"],
   bedLampTitle: "Lamp over the bed",
   outTitle: "Outside temperature",
   dayTitle: "Which day?",
@@ -917,7 +917,7 @@ I18N.ar = {
   showerTitle: "الدُّش",
   lampTitle: "مصباح التدفئة",
   faucetTitle: "الصنبور",
-  faucetLv: ["مغلق", "بارد", "دافئ", "ساخن"],
+  faucetLv: ["مغلق", "دافئ", "ساخن", "ساخن جدًا"],
   bedLampTitle: "مصباح فوق السرير",
   outTitle: "درجة الحرارة في الخارج",
   dayTitle: "أيّ يوم؟",
@@ -1007,7 +1007,7 @@ I18N.es = {
   showerTitle: "Ducha",
   lampTitle: "Lámpara de calor",
   faucetTitle: "Llave",
-  faucetLv: ["Cerrada", "Fría", "Tibia", "Caliente"],
+  faucetLv: ["Cerrada", "Tibia", "Caliente", "Muy caliente"],
   bedLampTitle: "Lámpara sobre la cama",
   outTitle: "Temperatura exterior",
   dayTitle: "¿Qué día?",
@@ -1097,7 +1097,7 @@ I18N.fr = {
   showerTitle: "Douche",
   lampTitle: "Lampe chauffante",
   faucetTitle: "Robinet",
-  faucetLv: ["Fermé", "Froide", "Tiède", "Chaude"],
+  faucetLv: ["Fermé", "Tiède", "Chaude", "Très chaude"],
   bedLampTitle: "Lampe au-dessus du lit",
   outTitle: "Température extérieure",
   dayTitle: "Quelle journée ?",
@@ -1187,7 +1187,7 @@ I18N.pa = {
   showerTitle: "ਸ਼ਾਵਰ",
   lampTitle: "ਗਰਮ ਲੈਂਪ",
   faucetTitle: "ਟੂਟੀ",
-  faucetLv: ["ਬੰਦ", "ਠੰਢਾ", "ਨਿੱਘਾ", "ਗਰਮ"],
+  faucetLv: ["ਬੰਦ", "ਨਿੱਘਾ", "ਗਰਮ", "ਬਹੁਤ ਗਰਮ"],
   bedLampTitle: "ਬਿਸਤਰੇ ਉੱਪਰ ਲੈਂਪ",
   outTitle: "ਬਾਹਰ ਦਾ ਤਾਪਮਾਨ",
   dayTitle: "ਕਿਹੜਾ ਦਿਨ?",
@@ -1277,7 +1277,7 @@ I18N.tl = {
   showerTitle: "Shower",
   lampTitle: "Heat lamp",
   faucetTitle: "Gripo",
-  faucetLv: ["Sarado", "Malamig", "Maligamgam", "Mainit"],
+  faucetLv: ["Sarado", "Maligamgam", "Mainit", "Napakainit"],
   bedLampTitle: "Lampara sa itaas ng kama",
   outTitle: "Temperatura sa labas",
   dayTitle: "Anong araw?",
@@ -1367,7 +1367,7 @@ I18N.uk = {
   showerTitle: "Душ",
   lampTitle: "Обігрівальна лампа",
   faucetTitle: "Кран",
-  faucetLv: ["Вимкнено", "Холодна", "Тепла", "Гаряча"],
+  faucetLv: ["Вимкнено", "Тепла", "Гаряча", "Дуже гаряча"],
   bedLampTitle: "Лампа над ліжком",
   outTitle: "Температура надворі",
   dayTitle: "Який день?",
@@ -1457,7 +1457,7 @@ I18N.zh = {
   showerTitle: "淋浴",
   lampTitle: "取暖灯",
   faucetTitle: "水龙头",
-  faucetLv: ["关", "冷水", "温水", "热水"],
+  faucetLv: ["关", "温水", "热水", "很热的水"],
   bedLampTitle: "床上方的灯",
   outTitle: "室外温度",
   dayTitle: "哪一天？",
@@ -2901,8 +2901,8 @@ Object.assign(SCENES, {
   },
   // ---- sink faucet (conduction between water and the basin, both directions)
   sink: {
-    range: [0, 50],
-    // the plug is in. Students choose cold, warm or hot water; the tap fills the basin with 1.5 litres and turns itself off. Then the
+    range: [15, 65],
+    // the plug is in. Students choose warm, hot or very hot water; the tap fills the basin with 1.5 litres and turns itself off. Then the
     // still water and the ceramic under it swap energy, from the warmer to the cooler. After 5 minutes everything pauses and students
     // read how warm or cool the sink basin has become.
     init: P => {
